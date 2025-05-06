@@ -1,0 +1,9 @@
+Validation Steps:
+- Manual review of 50 randomly selected trials for sex eligibility and pregnancy exclusion.
+- Outlier detection for enrollment (>10,000 participants flagged and removed).
+- Funder group coding cross-checked against ClinicalTrials.gov records.
+
+Results:
+- Sex eligibility: 100% agreement
+- Pregnancy exclusion: 94% precision
+- Funder group: 98% accuracy
