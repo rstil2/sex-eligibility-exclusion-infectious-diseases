@@ -7,30 +7,42 @@ This repository contains the dataset and analysis code for the manuscript:
 FILES IN THIS REPOSITORY
 -------------------------
 
-1. merged_clinical_indicators_2025-05-01.csv
-   Primary dataset containing all clinical trial records with sex eligibility 
-   classifications, sponsor information, and trial characteristics.
-   - Rows: 1,313 phase 2-4 infectious disease trials
-   - Columns: NCT ID, trial title, dates, sex eligibility, sponsor type, etc.
-   - Date stamp (2025-05-01) indicates extraction date from ClinicalTrials.gov
+1. sex_eligibility_infectious_disease_trials_2000-2023.csv **[PRIMARY DATASET]**
+   The main dataset analyzed in the manuscript (1,313 phase 2-4 trials).
+   - Rows: 1,313 trials (phase 2, 3, 4, and combinations)
+   - Columns: NCT ID, trial title, dates, sex eligibility (gender_class), 
+     sponsor type, phase, conditions, etc.
+   - Sex eligibility values: "Both" (mixed-sex), "Female-only", "Male-only", "Unknown"
+   - This is the filtered, analysis-ready dataset matching all manuscript statistics
 
-2. gender_disparity_analysis.py
+2. merged_clinical_indicators_2025-05-01.csv **[EXTENDED DATASET]**
+   Larger dataset with additional country-level indicators (1,825 trials).
+   - Includes trials beyond phase 2-4 scope and additional demographic indicators
+   - Used for exploratory analyses not reported in main manuscript
+   - Contains HDI, gender inequality index, and other country-level variables
+
+3. fig_combined_analysis.png **[UPDATED - JAN 2026]**
+   Main figure showing sex eligibility patterns (Panel A: trends over time, Panel B: by sponsor).
+   - Updated with "Mixed-Sex" terminology instead of "ALL"
+   - High resolution (300 DPI) for publication
+
+4. gender_disparity_analysis.py
    Python script for analyzing sex eligibility patterns in the dataset.
    Creates visualizations and summary statistics.
 
-3. data_dictionary.xlsx
+5. data_dictionary.xlsx
    Complete data dictionary describing all variables in the dataset.
 
-4. enrollment_by_sex.png
+6. enrollment_by_sex.png
    Figure showing enrollment patterns by sex eligibility category.
 
-5. sex_by_funder.png
+7. sex_by_funder.png
    Figure showing sex eligibility patterns by funding source.
 
-6. country_level_female_percent.csv
+8. country_level_female_percent.csv
    Country-level summary statistics for female participation.
 
-7. Validation.txt
+9. Validation.txt
    Validation procedures and quality checks performed on the dataset.
 
 USAGE
@@ -44,8 +56,18 @@ To reproduce the analysis:
 2. Run the analysis script:
    python gender_disparity_analysis.py
 
-Note: The script will read merged_clinical_indicators_2025-05-01.csv 
-and generate summary statistics and figures.
+Note: The script will read sex_eligibility_infectious_disease_trials_2000-2023.csv
+and generate summary statistics and figures matching the manuscript.
+
+DATA COLUMNS
+
+Key columns in primary dataset:
+- NCTId: ClinicalTrials.gov identifier
+- gender_class: Sex eligibility ("Both", "Female-only", "Male-only", "Unknown")
+- sponsor_type: Funding source ("Industry", "NIH", "Other")
+- Phase: Trial phase (PHASE2, PHASE3, PHASE4, or combinations)
+- start_year: Year trial started (2000-2023)
+- Condition: Disease/condition being studied
 
 DATA COLLECTION
 ---------------
